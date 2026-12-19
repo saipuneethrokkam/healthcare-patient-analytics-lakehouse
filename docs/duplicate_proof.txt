@@ -1,0 +1,21 @@
+=== DUPLICATE REMOVAL PROOF: PATIENTS ===
+1. Rows in Bronze (raw)                  : 102,000
+2. Rows removed as duplicates            : 2,000
+3. Rows in Silver (clean)                : 100,000
+4. Reconciliation (1 - 2 = 3)            : 102,000 - 2,000 = 100,000
+   Matches Silver row count?             : True
+5. Unique patients in Bronze (clean IDs) : 100,000
+6. Unique patients in Silver             : 100,000
+7. Any duplicate IDs left in Silver?     : False
+8. Removed rows that are exact copies    : 2,000 of 2,000
+
+=== EXAMPLES (same patient appearing twice in Bronze) ===
+patient_id_clean          name        dob gender      phone                 email      aadhaar   city
+         P014318   Priya Naidu 2002-02-27    NaN 9864957925   priya14318@mail.com 804637644895   Pune
+         P014318   Priya Naidu 2002-02-27    NaN 9864957925   priya14318@mail.com 804637644895   Pune
+         P043661 Lakshmi Naidu 1948-03-16    NaN 8583545434 lakshmi43661@mail.com 971131629156   Pune
+         P043661 Lakshmi Naidu 1948-03-16    NaN 8583545434 lakshmi43661@mail.com 971131629156   Pune
+         P087279  Vikram Reddy 1954-05-22    NaN 6719717829  vikram87279@mail.com 687230577546 Mumbai
+         P087279  Vikram Reddy 1954-05-22    NaN 6719717829  vikram87279@mail.com 687230577546 Mumbai
+
+Removed rows saved to data/quarantine/patients_duplicates_removed.csv (2,000 rows)

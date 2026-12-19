@@ -1,0 +1,32 @@
+== PATIENTS ==
+  rows in bronze: 102,000
+  duplicates removed: 2,000
+  missing dob: 5,020 | phone: 9,895 | email: 9,871
+  unique patient_ids: 100,000
+  saved silver/patients.parquet (100,000 rows)
+
+== APPOINTMENTS ==
+  rows in bronze: 500,000
+  duplicates removed: 0
+  completed visits with wait time: 399,861
+  negative wait flagged: 0 | patient not found: 0
+  saved silver/appointments.parquet (500,000 rows)
+
+== LAB RESULTS ==
+  rows in bronze: 400,000
+  duplicates removed: 0
+  missing result values flagged: 31,976
+  saved silver/lab_results.parquet (400,000 rows)
+
+== BILLING ==
+  rows in bronze: 500,000
+  duplicates removed: 0
+  missing amounts flagged: 34,858
+  payment status counts: {'Paid': 200253, 'Pending': 199808, 'Failed': 99939}
+  saved silver/billing.parquet (500,000 rows)
+
+== ADMISSIONS ==
+  rows in bronze: 120,000
+  duplicates removed: 0
+  discharge-before-admit flagged: 0
+  saved silver/admissions.parquet (120,000 rows)
